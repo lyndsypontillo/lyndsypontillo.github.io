@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lyndsy Pontillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { cursor: url('petal.png'), auto; }
+    *:active { cursor: url('sakura.png'), auto; }
+
+    :root {
+      --bg: #fdf0f3;
+      --bg2: #fae4ea;
+      --surface: #ffffff;
+      --border: rgba(180,80,100,0.15);
+      --border-strong: rgba(180,80,100,0.28);
+      --accent: #c0335a;
+      --accent-light: rgba(192,51,90,0.1);
+      --accent-glow: rgba(192,51,90,0.2);
+      --text: #1a0a10;
+      --muted: #8a5060;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(253,240,243,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.25rem;
+      color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-resume {
+      background: var(--accent) !important;
+      color: #fff !important;
+      padding: .42rem 1.1rem; border-radius: 6px;
+      font-weight: 600 !important;
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ── Hero ── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 55% at 75% 35%, rgba(192,51,90,.14) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 15% 75%, rgba(192,51,90,.09) 0%, transparent 55%);
+    }
+
+    .ticker-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      overflow: hidden; border-top: 1px solid var(--border);
+      padding: .8rem 0;
+      background: rgba(192,51,90,0.04);
+    }
+    .ticker { display: flex; gap: 3rem; width: max-content; animation: ticker 28s linear infinite; }
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700; letter-spacing: .06em;
+      color: rgba(192,51,90,0.18); white-space: nowrap;
+    }
+    .ticker-item span { color: var(--accent); margin-right: .4rem; opacity: .5; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(192,51,90,.09); border: 1px solid rgba(192,51,90,.25);
+      padding: .35rem .9rem; border-radius: 20px;
+      font-size: .78rem; font-weight: 500; color: var(--accent);
+      margin-bottom: 1.4rem;
+    }
+    .badge-dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+
+    .hero-location { font-size: .78rem; color: var(--muted); margin-bottom: .4rem; letter-spacing: .08em; text-transform: uppercase; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.18; letter-spacing: -0.03em;
+      margin-bottom: 1rem; color: var(--text);
+    }
+    .hero-title .line2 { color: var(--accent); }
+
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .72rem 1.5rem; border-radius: 8px;
+      font-family: var(--font-body); font-size: .9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(192,51,90,.4); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--accent-light); }
+
+    /* ── Sections ── */
+    section { padding: 6rem 5%; }
+    .section-label { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .6rem; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800; letter-spacing: -0.02em; margin-bottom: .7rem;
+    }
+    .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3.5rem; }
+
+    /* ── About ── */
+    #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-weight: 300; }
+    .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .about-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .about-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .about-card-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+    .about-card h4 { font-family: var(--font-display); font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
+    .about-card p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── Tech Stack ── */
+    .stack-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 0;
+      overflow: hidden;
+    }
+    .stack-header { text-align: center; padding: 0 5% 2.5rem; }
+    .stack-header .section-desc { margin: 0 auto; }
+
+    .stack-row { display: flex; gap: 1rem; width: max-content; padding: .25rem 0; }
+    .stack-row.fwd  { animation: mq-fwd 30s linear infinite; }
+    .stack-row.rev  { animation: mq-rev 30s linear infinite; margin-top: .75rem; }
+    @keyframes mq-fwd { to   { transform: translateX(-50%); } }
+    @keyframes mq-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+    .stack-pill {
+      display: flex; align-items: center; gap: .55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: .55rem 1.1rem;
+      border-radius: 10px;
+      font-size: .85rem; font-weight: 500;
+      color: var(--text); white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(192,51,90,.06);
+      transition: border-color .2s;
+    }
+    .stack-pill:hover { border-color: var(--accent); }
+    .stack-pill .pill-icon { font-size: 1.1rem; line-height: 1; }
+
+    /* ── Projects ── */
+    #work { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 40px var(--accent-glow); }
+
+    .project-thumb {
+      width: 100%; height: 185px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+
+    .project-body { padding: 1.5rem; }
+    .project-tag { font-size: .7rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+    .project-card h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: .55rem; }
+    .project-card p { font-size: .84rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+    .tech-tag {
+      font-size: .72rem; background: var(--accent-light); color: var(--accent);
+      border: 1px solid rgba(192,51,90,.2); padding: .2rem .65rem; border-radius: 4px; font-weight: 500;
+    }
+    .project-links { display: flex; gap: .8rem; }
+    .project-link { font-size: .8rem; font-weight: 600; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: .3rem; transition: color .2s; }
+    .project-link:hover { color: var(--accent); }
+
+    /* ── Skills ── */
+    #skills { background: var(--surface); border-top: 1px solid var(--border); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+    .skills-group { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .skills-group h4 { font-family: var(--font-display); font-size: .92rem; font-weight: 700; margin-bottom: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skill-tag {
+      font-size: .78rem; padding: .28rem .75rem; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); transition: all .2s; cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+    /* ── Experience ── */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+    .timeline-dot {
+      position: absolute; left: -2.44rem; top: .35rem;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .timeline-meta { font-size: .77rem; color: var(--muted); margin-bottom: .35rem; }
+    .timeline-meta span { color: var(--accent); font-weight: 600; }
+    .timeline-item h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: .15rem; }
+    .timeline-item h4 { font-size: .88rem; color: var(--muted); margin-bottom: .75rem; }
+    .timeline-list { list-style: none; }
+    .timeline-list li { font-size: .875rem; color: var(--muted); padding: .28rem 0; padding-left: 1.2rem; position: relative; }
+    .timeline-list li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+
+
+
+    /* ── Contact ── */
+    #contact { background: var(--bg2); text-align: center; border-top: 1px solid var(--border); }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin: 2.5rem 0; }
+    .contact-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.3rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color .25s, transform .25s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px var(--accent-glow); }
+    .contact-item .ci-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+    .contact-item .ci-label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .2rem; }
+    .contact-item .ci-value { font-size: .83rem; font-weight: 500; }
+    .available-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.25);
+      padding: .4rem 1rem; border-radius: 20px; font-size: .78rem; color: #16a34a; margin-top: 1.5rem;
+    }
+
+    footer { text-align: center; padding: 1.5rem 5%; border-top: 1px solid var(--border); font-size: .78rem; color: var(--muted); }
+
+    /* ── Animations ── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 1rem 5%; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-inner { flex-direction: column-reverse !important; align-items: flex-start !important; }
+      .hero-inner > div:last-child { width: 140px !important; height: 140px !important; }
+    }
+    @media (max-width: 480px) {
+      .about-cards { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a href="#home" class="nav-logo">LP<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="LyndsyPontillo_Resume_SU26.pdf" class="nav-resume">Resume ↗</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner" style="display:flex; align-items:center; justify-content:space-between; gap:3rem;">
+
+    <div style="flex:1; min-width:0;">
+
+    <div class="hero-badge"><span class="badge-dot"></span> Open to opportunities</div>
+    <div class="hero-location">📍 Connecticut, USA</div>
+    <h1 class="hero-title">
+      Lyndsy Pontillo<br>
+      <span class="line2">B.S. '26, M.S. '27</span>
+    </h1>
+    <p class="hero-sub">Master's student at Sacred Heart University in the Computer Science and Information Technology Program on the Data Science Track. I specialize in transforming raw data into actionable business insights through predictive modeling and machine learning using Python, SQL, and R. </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    </div>
+
+    <div style="flex-shrink:0; width:300px; height:300px; border-radius:50%;
+            border:3px solid rgba(192,51,90,0.25);
+            box-shadow:0 0 0 10px rgba(192,51,90,0.07);
+            overflow:hidden; margin-right:-35rem;">
+      <img src="headshot.png" alt="Lyndsy Pontillo"
+            style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+      <span class="ticker-item"><span>♡</span> LYNDSY PONTILLO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ── -->
+<section id="about">
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Who I Am</h2>
+      <p>I’m a Computer Science student passionate about leveraging technology to solve complex problems and create meaningful impact. Through my academic and professional experiences, I’ve built a strong foundation in software engineering, cybersecurity, artificial intelligence, and data analytics while continuously seeking opportunities to learn and grow.</p>
+      <p>My technical interests include software development, cybersecurity, cloud computing, and AI. I have experience working with technologies such as Python, Java, SQL, and machine learning tools, and I enjoy applying them to projects involving automation, analytics, and real-world problem solving.</p>
+      <br>
+      <a href="#contact" class="btn btn-primary" style="display:inline-flex">Let's Talk →</a>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-card-icon">⚡</div>
+        <h4>Data Science</h4>
+        <p>Artificial Intelligence, Machine Learning, Predictive Forecasting.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📊</div>
+        <h4>Data Analytics</h4>
+        <p>Data Reporting, Storytelling, Data Visualization.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🧩</div>
+        <h4>Data Preprocessing</h4>
+        <p>Data Extracting, Data Cleaning, Feature Engineering.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🚀</div>
+        <h4>Continuous Learner</h4>
+        <p>Curious, Adaptable, Opportunist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Tech Stack ── -->
+<div class="stack-section">
+  <div class="stack-header fade-in">
+    <p class="section-label">Tech Stack</p>
+    <h2 class="section-title">Technologies I Work With</h2>
+    <p class="section-desc">The tools and frameworks I use to bring ideas to life.</p>
+  </div>
+
+  <div class="stack-row fwd">
+    <div class="stack-pill"><span class="pill-icon">📒</span> Scikit-learn</div>
+    <div class="stack-pill"><span class="pill-icon">🐍</span> Python</div>
+    <div class="stack-pill"><span class="pill-icon">⚛️</span> React</div>
+    <div class="stack-pill"><span class="pill-icon">🔆</span> JavaScript</div>
+    <div class="stack-pill"><span class="pill-icon">🐼</span> Pandas</div>
+    <div class="stack-pill"><span class="pill-icon">➕</span> NumPy</div>
+    <div class="stack-pill"><span class="pill-icon">☁️</span> AWS</div>
+    <div class="stack-pill"><span class="pill-icon">🐘</span> PostgreSQL</div>
+    <div class="stack-pill"><span class="pill-icon">🐳</span> Docker</div>
+    <div class="stack-pill"><span class="pill-icon">🐠</span> Seaborn</div>
+    <div class="stack-pill"><span class="pill-icon">📊</span> Power BI</div>
+    <!-- duplicate -->
+    <div class="stack-pill"><span class="pill-icon">📒</span> Scikit-learn</div>
+    <div class="stack-pill"><span class="pill-icon">🐍</span> Python</div>
+    <div class="stack-pill"><span class="pill-icon">⚛️</span> React</div>
+    <div class="stack-pill"><span class="pill-icon">🔆</span> JavaScript</div>
+    <div class="stack-pill"><span class="pill-icon">🐼</span> Pandas</div>
+    <div class="stack-pill"><span class="pill-icon">➕</span> NumPy</div>
+    <div class="stack-pill"><span class="pill-icon">☁️</span> AWS</div>
+    <div class="stack-pill"><span class="pill-icon">🐘</span> PostgreSQL</div>
+    <div class="stack-pill"><span class="pill-icon">🐳</span> Docker</div>
+    <div class="stack-pill"><span class="pill-icon">🐠</span> Seaborn</div>
+    <div class="stack-pill"><span class="pill-icon">📊</span> Power BI</div>
+  </div>
+
+  <div class="stack-row rev">
+    <div class="stack-pill"><span class="pill-icon">🗄️</span> SQL</div>
+    <div class="stack-pill"><span class="pill-icon">☕</span> Java</div>
+    <div class="stack-pill"><span class="pill-icon">📈</span> Matplotlib</div>
+    <div class="stack-pill"><span class="pill-icon">🟢</span> Node.js</div>
+    <div class="stack-pill"><span class="pill-icon">🐙</span> GitHub</div>
+    <div class="stack-pill"><span class="pill-icon">🧠</span> TensorFlow</div>
+    <div class="stack-pill"><span class="pill-icon">📉</span> Tableau</div>
+    <div class="stack-pill"><span class="pill-icon">☁️</span> Azure</div>
+    <div class="stack-pill"><span class="pill-icon">🔗</span> REST APIs</div>
+    <div class="stack-pill"><span class="pill-icon">🗂</span> Microsoft Excel</div>
+    <div class="stack-pill"><span class="pill-icon">🎯</span> Figma</div>
+    <!-- duplicate -->
+    <div class="stack-pill"><span class="pill-icon">🗄️</span> SQL</div>
+    <div class="stack-pill"><span class="pill-icon">☕</span> Java</div>
+    <div class="stack-pill"><span class="pill-icon">📈</span> Matplotlib</div>
+    <div class="stack-pill"><span class="pill-icon">🟢</span> Node.js</div>
+    <div class="stack-pill"><span class="pill-icon">🐙</span> GitHub</div>
+    <div class="stack-pill"><span class="pill-icon">🧠</span> TensorFlow</div>
+    <div class="stack-pill"><span class="pill-icon">📉</span> Tableau</div>
+    <div class="stack-pill"><span class="pill-icon">☁️</span> Azure</div>
+    <div class="stack-pill"><span class="pill-icon">🔗</span> REST APIs</div>
+    <div class="stack-pill"><span class="pill-icon">🗂</span> Microsoft Excel</div>
+    <div class="stack-pill"><span class="pill-icon">🎯</span> Figma</div>
+  </div>
+</div>
+
+<!-- ── Projects ── -->
+<section id="work">
+  <p class="section-label fade-in">Portfolio</p>
+  <h2 class="section-title fade-in">Featured Projects</h2>
+  <p class="section-desc fade-in">A selection of work showcasing my technical skills and problem-solving approach.</p>
+
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);">🖥️</div>
+      <div class="project-body">
+        <p class="project-tag">Full-Stack Web App</p>
+        <h3>Codify</h3>
+        <p>Codify is an interactive learning platform designed to help users build foundational programming skills in Python, Java, and C through guided lessons, coding exercises, and progress-based learning modules. Codify uses a relational database system with SQL to efficiently store user data, track learning progress, and monitor performance across courses. Codify's mission is to create an engaging and user-friendly experience that provided personalized feedback and insights to support continuous skill development.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">HTML</span><span class="tech-tag">SQLite</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/lyndsypontillo/Codify" class="project-link">⌥ Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#ffd6e0,#ffb3c1);">📈</div>
+      <div class="project-body">
+        <p class="project-tag">Data Science & Analytics</p>
+        <h3>Credit Application Risk Classification</h3>
+        <p>Developed and evaluated machine learning models to identify high-risk credit card borrowers using demographic information and historical repayment behavior. Engineered predictive features from delinquency and credit history data to improve model performance and enhance risk assessment accuracy. Compared Logistic Regression and Random Forest models using ROC-AUC scores and confusion matrix metrics to determine the most effective approach for borrower classification.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Machine Learning</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/lyndsypontillo/Credit-Applicant-Risk-Classification" class="project-link">⌥ Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#ffe0e9,#ffc2d1);">🤖</div>
+      <div class="project-body">
+        <p class="project-tag">Cybersecurity & Artificial Intelligence</p>
+        <h3>Aegis</h3>
+        <p>Project Aegis is a cybersecurity AI agent SaaS designed for controlled, auditable security assessment sessions, where an LLM-driven orchestrator coordinates staged environments and enforces strict policy, networking, and audit controls. It is built as a Rust- and Vue-based monorepo featuring an orchestrator backend, a privileged networking daemon, a stage-side Shim running inside a Kali-based VM, and a web UI for managing sessions and agent interactions. The system supports local development with a full stack (Postgres, Firecracker VMs, VPN/tunneling, and a local LLM server like DeepHat), emphasizing secure execution where all actions are mediated and logged rather than directly trusted from the model.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Vue.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">PostgreSQl</span><span class="tech-tag">Rust</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/lyndsypontillo/Aegis" class="project-link">⌥ Source Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ── -->
+<section id="skills">
+  <p class="section-label fade-in">Capabilities</p>
+  <h2 class="section-title fade-in">Technical Skills</h2>
+  <p class="section-desc fade-in">A broad toolkit spanning development and data.</p>
+
+  <div class="skills-grid fade-in">
+    <div class="skills-group">
+      <h4>💻 Programming & Development</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Java</span>
+        <span class="skill-tag">React</span><span class="skill-tag">Node.js</span>
+        <span class="skill-tag">JavaScript</span><span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <h4>📊 Data & Analytics</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span><span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span><span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span>
+        <span class="skill-tag">EDA</span><span class="skill-tag">A/B Testing</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── Experience ── -->
+<section id="experience">
+  <p class="section-label fade-in">Career</p>
+  <h2 class="section-title fade-in">Professional Experience</h2>
+  <p class="section-desc fade-in">Where I've worked and what I've built.</p>
+
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Jun 2026 – Present</span> · Internship · Norwalk, CT</p>
+      <h3>Data Analytics Intern</h3>
+      <h4>North Mill Equipment Finance</h4>
+      <ul class="timeline-list">
+        <li>Use SQL to create and manipulate data points within our consolidated data warehouse.</li>
+        <li>Work closely with data analysts and engineers to support workflows and improve data quality.</li>
+        <li>Assist in the exploration and development of machine learning and generative AI concepts under the guidance of experienced team members.</li>
+        <li>Analyze datasets to uncover trends, patterns, and insights that drive business value.</li>
+        <li>Contribute to the creation of reports and presentations to share findings with internal stakeholders.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Nov 2025 – Apr 2026</span> · Part-Time · Shelton, CT</p>
+      <h3>Technical Support Analyst</h3>
+      <h4>Sectra</h4>
+      <ul class="timeline-list">
+        <li>Applied analytical problem-solving and data-driven insights to optimize support workflows.</li>
+        <li>Collaborated with cross-functional teams to identify recurring issues and improve system performance.</li>
+        <li>Conducted root-cause analysis on Microsoft Dynamics performance metrics, uncovering data-driven insights that streamlined medical software support workflows.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Sep 2025 – Apr 2026</span> · Part-Time · Fairfield, CT</p>
+      <h3>Student Data/Office Assistant</h3>
+      <h4>Sacred Heart University, University Advancement</h4>
+      <ul class="timeline-list">
+        <li>Cleaned, validated, and maintained large institutional datasets across CRM and database platforms.</li>
+        <li>Performed data queries, record reconciliation, and integrity checks to ensure data quality.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Jun 2025 – Aug 2025</span> · Internship · Fairfield, CT</p>
+      <h3>STEM Intern/Instructor</h3>
+      <h4>Lavner Education, Fairfield University</h4>
+      <ul class="timeline-list">
+        <li> Translated highly technical STEM concepts—including coding and robotics—into digestible, interactive educational experiences for diverse student groups, maintaining high engagement and comprehension rates.</li>
+        <li> Provided end-to-end technical support and system troubleshooting for on-site hardware and software, minimizing operational downtime for staff and students.</li>
+        <li> Streamlined communication of technical issues and systemic bottlenecks to corporate headquarters, offering actionable solutions and process improvements.</li>
+        <li>Designed and maintained inventory tracking systems, auditing on-site hardware and software to ensure resource availability for ongoing operations.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Feb 2024 – May 2024</span> · Internship · New Rochelle, NY</p>
+      <h3>Data Systems Intern</h3>
+      <h4>Iona University, Office of Graduate Admissions</h4>
+      <ul class="timeline-list">
+        <li>Built Slate queries and reports to track student inquiries, applications, acceptances, and enrollment yield across university programs.</li>
+        <li>Used stacks, queues, and tree structures to organize and manage complex, hierarchical student data.</li>
+        <li>Monitored admissions data to find trends and provide clear enrollment insights to university leadership.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Feb 2024 – Apr 2024</span> · Part-Time · New Rochelle, NY</p>
+      <h3>Teaching Assistant</h3>
+      <h4>Iona University, Samuel Rudin Academic Resource Center</h4>
+      <ul class="timeline-list">
+        <li>Led weekly lab sessions to teach foundational programming concepts, including Python syntax, HTML web structure, and advanced Excel formulas.</li>
+        <li>Conducted weekly office hours to debug student code, clarify algorithmic thinking, and simplify complex data analysis logic.</li>
+        <li>Evaluated and provided detailed feedback on Python scripts, HTML web pages, and spreadsheet models for 30 students to ensure curriculum mastery.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>Sep 2023 – Nov 2023</span> · Internship · New Rochelle, NY</p>
+      <h3>Entrepreneurial Intern</h3>
+      <h4>Iona University, Hynes Institute for Entrepreneurship & Innovation</h4>
+      <ul class="timeline-list">
+        <li>Analyzed student engagement metrics including event attendance, newsletter interactions, and Instagram analytics using Microsoft Office to optimize outreach strategies.</li>
+        <li>Cultivated an active online presence for a community of 1,000 followers through strategic ad design and collaborative social media management.</li>
+        <li>Collaborated with a cross-functional team of interns to design and execute high-impact campus events aimed at growing organizational membership.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-meta"><span>June 2023 – May 2026</span> · Part-Time · Shelton, CT</p>
+      <h3>Front-of-House Staff</h3>
+      <h4>Red Lotus</h4>
+      <ul class="timeline-list">
+        <li>Managed guest flow and wait-time estimates in a high-volume environment, effectively solving real-time operational bottlenecks to optimize seating capacity and resource allocation.</li>
+        <li>Analyzed customer preferences, dietary restrictions, and variables like food allergies to deliver data-driven, personalized menu recommendations and improve user satisfaction.</li>
+        <li>Acted as the central data pipeline between the front-of-house and kitchen staff, managing phone inquiries and takeout data streams to maintain high data integrity and operational efficiency.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label fade-in">Get in Touch</p>
+    <h2 class="section-title fade-in">Let's Connect</h2>
+    <p style="color:var(--muted)" class="fade-in">Whether you have a project in mind, a question, or just want to say hello — my inbox is always open.</p>
+
+    <div class="contact-grid fade-in">
+      <a href="mailto:lyndsy917@gmail.com" class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-label">Personal Email</div>
+        <div class="ci-value">Message me</div>
+      </a>
+      <a href="https://www.linkedin.com/in/lyndsypontillo/" target="_blank" class="contact-item">
+        <div class="ci-icon">👥</div>
+        <div class="ci-label">LinkedIn</div>
+        <div class="ci-value">View profile</div>
+      </a>
+      <a href="https://github.com/lyndsypontillo" target="_blank" class="contact-item">
+        <div class="ci-icon">🐈‍⬛</div>
+        <div class="ci-label">GitHub</div>
+        <div class="ci-value">View my Projects</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${i * 0.06}s`;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.style.color = a.getAttribute('href') === `#${id}` ? 'var(--accent)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => spy.observe(s));
+
+
+</script>
+</body>
+</html>
